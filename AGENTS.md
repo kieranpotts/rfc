@@ -98,7 +98,7 @@ Claude Code.
 ## References
 
 The following technical standards (TS) govern this project. Fetch and ingest
-the relevant standards as-and-when required for the task at hand.
+the relevant standards as needed for the task.
 
 - [**TS-3: Design Docs**](https://kieranpotts.com/standards/003/AGENTS.md)
 - [**TS-25: Technical Documentation**](https://kieranpotts.com/standards/025/AGENTS.md)

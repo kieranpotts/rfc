@@ -2,34 +2,25 @@
 
 <!-- Agents MUST read `./AGENTS.md`. This document is primarily for humans. -->
 
-These contributing guidelines provide step-by-step instructions to pitch
-technical proposals and shepherd them through the RFC process.
-
-The focus here is on the mechanics and guardrails of the RFC process. See the
-[documentation](./docs/) for more general guidance on how to get the most
-out of the RFC process.
-
-Anyone with write access to this repository may contribute to the technical
-direction of the project by submitting technical proposals and requesting
-comments on them.
+Anyone with write access can submit a request for comments (RFC). Use this
+guide to take a proposal from draft through review and implementation.
+See the [RFC guide](./docs/) for help deciding when to write an RFC and
+what to include.
 
 See also [TS-3](https://kieranpotts.com/standards/003)
 for the technical standard that underpins this process.
 
-****
-The capitalized words REQUIRED, MUST, MUST NOT, RECOMMENDED, SHOULD,
-SHOULD NOT, OPTIONAL, and MAY herein are to be interpreted as described
-in [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
-****
+> [!IMPORTANT]
+> The terms REQUIRED, MUST, MUST NOT, RECOMMENDED, SHOULD, SHOULD NOT,
+> OPTIONAL, and MAY have the meanings defined in
+> [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
 
 ## Lifecycle
 
-Each RFC moves through a defined state machine. The current state of an RFC is
-shown in the document's `Status` field. In addition, to make it easier to search
-and filter pending technical decisions, corresponding labels are applied to open
-pull requests: `#proposed`, `#accepted`, etc.
-
-The states are:
+Record the current state in the document's `Status` field. From the first
+review onward, keep the pull request (PR) label in sync with that field.
+Replace the previous state label at each transition. When a later change
+supersedes an earlier one, update the original, merged PR.
 
 - `DRAFT`: The RFC is being written.
 
@@ -48,8 +39,7 @@ The states are:
 - `SUPERSEDED`: The decision, previously implemented, is no longer in effect
   because it has been replaced by a later RFC.
 
-The following state transitions are permitted. They are intended to be simple,
-memorable, and easy to enforce through automation and agentic workflows.
+The diagram and table show all permitted transitions.
 
 ```mermaid
 stateDiagram-v2
@@ -80,15 +70,11 @@ backwards and MUST NOT skip states.
 
 > [!TIP]
 > [Agent skills](./.agents/skills/) are available to help automate some steps in
-> this workflow. It is RECOMMENDED to use agents to drive state transitions.
-> Doing so helps to maintain consistency.
+> this workflow. Using agents for state transitions is RECOMMENDED.
 
-The RFC process is initialized by a proposal being put forward for comments. The
-author(s) of proposals are responsible for the full lifecycle thereafter,
-shepherding their proposals from initial draft to final decision. This process
-includes building consensus with stakeholders, revising the proposal in response
-to feedback, and ensuring the final version of the RFC accurately reflects the
-agreed design and rationale.
+As the RFC author, gather feedback, build consensus, and record the decision
+and its rationale. If the team accepts the proposal, keep the PR open until
+the decision has been implemented.
 
 1.  Branch off `latest/main` using the naming convention `latest/rfc/<slug>`,
     where `<slug>` is a short, hyphen-delimited description of the proposal, eg.
@@ -98,11 +84,10 @@ agreed design and rationale.
     `rfc/<category>/<slug>/README.md`, where `<category>` is the lowercase
     category directory: "architecture", "process", "technology", or "tooling".
 
-3.  Fill out the template – even if only a rough draft, to start. Refer to other
-    RFCs for examples.
+3.  Draft the RFC. See the [RFC index](./rfc/INDEX.md) for examples.
 
-4.  Add supporting artifacts – OPTIONAL. The RFC lives in its own directory, so
-    you may add architectural diagrams, benchmarks, etc.
+4.  Supporting files are OPTIONAL. Store diagrams, benchmarks, and other
+    evidence alongside the RFC and link to each file from `README.md`.
 
 5.  Commit your changes and open a pull request titled `create: <description>`,
     initially as a draft. Apply one category label to the pull request:
@@ -116,53 +101,43 @@ agreed design and rationale.
     - `TECHNOLOGY`: A decision about the production technology stack or
       infrastructure.
 
-    - `TOOLING`: A decision about use of automation tools or devops
+    - `TOOLING`: A decision about automation tools or DevOps
       infrastructure.
 
-6.  Continue to refine your proposal. OPTIONALLY, invite early feedback from a
-    small set of trusted stakeholders while still drafting.
+6.  You MAY invite early feedback from a small group while drafting.
 
-7.  Open an associated discussion thread for the RFC, and link it to the PR and
-    to the RFC document's `Discussion thread` field.
+7.  Open a discussion thread. Link it from the PR and the RFC's
+    `Discussion thread` field.
 
-8.  When your proposal is ready for review, mark the pull request as "ready for
-    review" (removing its draft status) and apply the `#proposed` label.
+8.  When the proposal is ready for review, set `Status` to `PROPOSED`,
+    mark the PR ready, and apply `#proposed`.
 
-9.  Request comments from a wide group of technical stakeholders.
+9.  Invite comments from the people affected. Revise the proposal in
+    response to feedback. Once the solution is stable and stakeholders
+    agree on the outcome, call for final comments.
 
-10. Build consensus for your idea and revise your proposal in response to
-    feedback.
+10. After the comment period, record the consensus in the RFC. Replace
+    `#proposed` with the label that matches the decision.
 
-11. Once the proposed solution has stabilized and all stakeholders are aligned
-    on the outcome, request final comments to confirm there are no outstanding
-    objections.
+    - **Rejected.** Set `REJECTED` and apply `#rejected`. Squash-merge
+      with `update: <description> - REJECTED`. Continue at step 12.
+    - **Accepted.** Set `ACCEPTED` and apply `#accepted`. Keep the PR open.
+      Link the relevant issues and pull requests under
+      `Implementation trackers`.
 
-12. Once the final comment period has concluded, and when there is clear
-    consensus on the outcome, decide the RFC – either accepted or rejected.
-    Update the RFC document's `Status` field to `ACCEPTED` or `REJECTED`, as
-    appropriate, and remove the `#proposed` label, applying `#accepted` or
-    `#rejected` instead. The workflow diverges here, depending on the outcome:
+11. Once the decision is in effect, including any required tooling and
+    infrastructure, confirm the RFC matches the implementation. Set
+    `IMPLEMENTED`, replace `#accepted` with `#implemented`, and squash-merge
+    with `update: <description> - IMPLEMENTED`.
 
-    - If rejected, squash-merge the PR straight away (its message takes the
-      form `update: <description> - REJECTED`) and delete the branch. Skip to
-      the final step to assign its number.
+12. Close the discussion and delete the branch. Add the RFC to the
+    [index](./rfc/INDEX.md) with the next sequential number and commit
+    the index change directly to `latest/main`.
 
-    - If accepted, keep the PR open while any work necessary to implement
-      the proposal is undertaken. Open other issues against other repositories
-      as necessary to track the implementation, and cross-reference those from
-      the `Implementation trackers` section of the RFC's README.
-
-13. For accepted RFCs only: once the tooling and infrastructure the decision
-    calls for are in place, update the RFC document's `Status` field to
-    `IMPLEMENTED`, and confirm the implementation trackers are linked. Remove
-    the `#accepted` label and apply the `#implemented` label instead.
-    Squash-merge the PR (its message takes the form
-    `update: <description> - IMPLEMENTED`). Delete the branch, if it is
-    not automatically deleted.
-
-14. Once a decided RFC has been merged into `latest/main`, update the
-    [RFC index](./rfc/INDEX.md) to add the new RFC, with the next sequential
-    number. Commit this change directly to `latest/main`.
+13. If a later implemented RFC replaces this decision, link both RFCs by
+    index number using `Supersedes` and `Superseded by`. Mark the original
+    RFC `SUPERSEDED`, update its `Last updated` date and index row, and
+    replace `#implemented` with `#superseded` on its merged PR.
 
 ## Rules
 
@@ -206,10 +181,10 @@ agreed design and rationale.
   proposals, open multiple pull requests and link them as related RFCs.
 
 - Each RFC SHOULD be focused on one of these categories: system architecture,
-  devops process, production technology, or devops tooling.
+  process, technology, or tooling.
 
-- Discussion threads SHOULD be used as the forum for discussion, to keep the PR
-  comment thread focused on edits to the RFC artifacts.
+- Reviewers SHOULD discuss the decision in the linked thread and use PR
+  comments for edits to the RFC.
 
 - Once an RFC is `PROPOSED`, the author SHOULD NOT make further material
   changes to it except in response to reviewer feedback.
@@ -231,27 +206,21 @@ agreed design and rationale.
 
 ### Pre-commit hooks
 
-It is RECOMMENDED to install the [pre-commit](https://pre-commit.com) framework
-to enable local validation hooks before committing. You need only to run the
-following command once to install pre-commit system-wide:
+The [pre-commit](https://pre-commit.com) framework is RECOMMENDED for
+local validation. Install it once for your user account.
 
 ```bash
 pipx install pre-commit
 ```
 
-Then install the pre-commit hooks in every local repository where you want
-pre-commit checks to be run:
+Run the following command in each repository where you want to enable checks.
 
 ```bash
 pre-commit install
 ```
 
-This installs all hook types declared in `.pre-commit-config.yaml`
-(`pre-commit`, `commit-msg`).
-
-Edit `./.pre-commit-config.yaml` to configure the pre-commit validation checks
-you want for your project. See the [pre-commit](https://pre-commit.com) docs for
-details.
+This installs the `pre-commit` and `commit-msg` hooks. To change which checks
+run, edit [the pre-commit configuration](./.pre-commit-config.yaml).
 
 ## Contributor license agreement
 

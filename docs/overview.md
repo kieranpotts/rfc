@@ -23,30 +23,20 @@ framework. The [ADRs for HashiCorp's unified web docs
 project](https://github.com/hashicorp/web-unified-docs/tree/main/docs/decisions)
 are a good example.
 
-An RFC – or an ADR – is a discrete technical proposal, usually written as a
-single design document, that justifies an architecturally significant decision.
-A collection of chronologically-ordered RFCs forms a technical decision log.
+## How this project uses RFCs
 
-The RFC process is initialized by a technical proposal being put forward for
-comments — literally, a "request for comments" (RFC).
+An RFC proposes one significant technical decision. The author explains the
+problem, compares alternatives, and invites comments. Reviewers can challenge
+assumptions while the design is still open to change.
 
-During this initial phase, the proposal is negotiated with relevant
-stakeholders. The original proposed solution may change, perhaps significantly,
-in response to stakeholder feedback. Once a solution is agreed, the proposal
-document is updated to describe the settled solution, the design rationale for
-it, and the relative pros and cons of any alternative solutions that were
-considered.
+Record the agreed outcome and the reasons for it. Merge rejected proposals
+when the decision is made. For accepted proposals, wait until implementation
+is complete so the final document describes what the team actually did.
 
-Rejected proposals are also recorded.
-
-The outcome of the RFC process is a finalized technical proposal that is
-either accepted or rejected. Either way, the decision is logged.
-
-A common convention is for RFCs to become immutable once they are accepted or
-rejected. Thereafter, RFCs may only be superseded by newer ones. Thus, records
-of all past technical decisions — even those that are no longer in effect,
-having been superseded, or that were rejected in the first place — are preserved
-indefinitely.
+The [RFC index](../rfc/INDEX.md) preserves both outcomes. If a later RFC
+replaces a decision, link the two records and mark the earlier one
+`SUPERSEDED`. See the [contributing guide](../CONTRIBUTING.md) for the full
+workflow.
 
 For more background on the RFC process, follow the [related
 links](./related-links.md).

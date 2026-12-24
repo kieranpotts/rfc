@@ -7,7 +7,7 @@ process.
   A high-level introduction to RFCs.
 
 - [**Benefits**](./benefits.md) \
-  Why RFCs are a great approach to technical decision management.
+  How RFCs support review and preserve the reasons behind a decision.
 
 - [**Scope**](./scope.md) \
   Guidance on what types of decisions might benefit the most from RFCs.
@@ -17,11 +17,10 @@ process.
   to manage RFCs.
 
 - [**Best practices**](./best-practices.md) \
-  General tips to optimize the RFC process.
+  How to write a proposal, invite feedback, and resolve disagreements.
 
 - [**Related links**](./related-links.md) \
-  Further reading, if you want to deep-dive further into the topic of
-  architectural record keeping.
+  Further reading on documenting architectural decisions.
 
 - [**Contributing**](../CONTRIBUTING.md) \
   The mechanics of the RFC workflow.

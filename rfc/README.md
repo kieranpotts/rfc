@@ -3,10 +3,11 @@
 This directory is the permanent archive of every major technical decision
 proposed for this project, including those that were ultimately rejected.
 
-Nothing here is ever deleted. It's an immutable, append-only log of historical
-technical decisions. Importantly, rejected and superseded RFCs remain in place,
-as a record of the original decision and its rationale, so the same ground is
-not needlessly covered again later.
+Browse the [RFC index](./INDEX.md) for implemented, rejected, and
+superseded decisions. Retain the original rationale so future readers
+can understand why the team chose or ruled out an option. The
+[contributing guide](../CONTRIBUTING.md#rules) lists the fields you can
+update after merging.
 
 ## Layout
 

@@ -2,7 +2,7 @@
 
 Scaffolds a new RFC, ready for the user to write up.
 
-Cuts an `latest/rfc/<slug>` branch from `latest/main`, prepares a fresh RFC
+Cuts a `latest/rfc/<slug>` branch from `latest/main`, prepares a fresh RFC
 document from the template, opens a draft pull request with its category label,
 and opens the discussion thread where review feedback will be gathered. The
 RFC's status is set to `DRAFT`.

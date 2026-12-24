@@ -1,72 +1,23 @@
-# 💬 Requests for Comments (RFC)
+# 💬 Requests for Comments (RFCs)
 
 <!-- Agents MUST read `./AGENTS.md`. This document is primarily for humans. -->
 
 **A template for managing technical decisions** via version control.
 
-This repository is the home of the Requests for Comments (RFC) process for
-[Project Name]. It is a permanent, chronological archive of the architecturally
-significant technical decisions made over the lifetime of the project. It is
-also the mechanism by which new technical decisions are proposed, discussed, and
-accepted or rejected.
+Use a request for comments (RFC) to propose a significant technical change
+to [Project Name], discuss the options, and record the decision. The archive
+includes rejected proposals so future readers can see why the team ruled
+out an option.
 
-RFCs cover technical decisions – _how_ the system is built. Product decisions –
-about _what_ the system should do – are tracked separately in the
-[software requirements specification (SRS)](https://github.com/kieranpotts/specs).
-
-RFCs drive choices in the implementation. Those choices show up in the
-[design docs](https://github.com/kieranpotts/design).
-
-The RFCs, SRS, and design docs are managed by the technical teams and follow
-similar change management workflows.
+The [software requirements specification](https://github.com/kieranpotts/specs)
+defines what the system must do. RFCs explain how the team decided to build
+it. The [design docs](https://github.com/kieranpotts/design) describe the
+architecture in production.
 
 > [!NOTE]
 > See also [TS-3](https://kieranpotts.com/standards/003),
 > a technical standard covering design docs, RFCs, and architecture audits.
 > This repository is its reference implementation for RFCs.
-
-## Ecosystem
-
-This repository is one of six that form a coherent, version-controlled
-documentation ecosystem. Each answers a different question about a software
-system.
-
-- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs) \
-  Captures what the system does today, plus proposals being discussed to change
-  the requirements.
-
-- [**📐 Design Docs**](https://github.com/kieranpotts/design) \
-  Architectural views representing the as-is production system, plus proposals
-  to evolve the architecture to meet new requirements.
-
-- [**🗺️ Delivery Plans**](https://github.com/kieranpotts/plans) \
-  Roadmaps, milestones, and the decomposition of work into independently
-  shippable increments.
-
-- [**💬 Requests for Comments (RFC)**](https://github.com/kieranpotts/rfc) (this repository) \
-  An historical record of key design and technical decisions, plus active
-  proposals and their discussion threads.
-
-- [**🔍 Architecture Audits**](https://github.com/kieranpotts/audits) \
-  Point-in-time evaluations of the structural integrity of the code and data,
-  which drive refactoring work.
-
-- [**⚠️ Risk Register**](https://github.com/kieranpotts/risks) \
-  Security and privacy risks inherent in the system, and the implementation
-  status of mitigation strategies. Plus an archive of past threat modeling
-  workshop reports.
-
-In addition, the [**✨ Agent Skills**](https://github.com/kieranpotts/skills)
-collection offers composable agentic workflows that operate across all six
-repositories.
-
-This separation into dedicated repositories is intended for application software
-that spans multiple code repositories, and potentially multiple teams, where the
-requirements, decisions, designs, plans, audits, and risks are shared concerns
-that sit above any single codebase.
-
-For a standalone code repository – a small utility library, say – it may be
-better to fold all documentation into the same repository.
 
 ## Contents
 
@@ -75,8 +26,8 @@ better to fold all documentation into the same repository.
   ultimately rejected.
 
   - The [`INDEX`](./rfc/INDEX.md) lists all implemented, rejected, and
-    superseded RFCs. Current proposals being discussed are tracked via the
-    [pull requests](https://github.com/kieranpotts/rfc/pulls) system.
+    superseded RFCs. See [open RFCs](https://github.com/kieranpotts/rfc/pulls)
+    for proposals under review or in implementation.
 
   - The [`TEMPLATE`](./rfc/TEMPLATE.md) is the starting point for a new RFC.
 
@@ -85,11 +36,39 @@ better to fold all documentation into the same repository.
   through the RFC process.
 
 - [**Agents**](./AGENTS.md) and [**Skills**](./.agents/skills/) \
-  Instructions for agents to manage the RFC workflow with a high degree of
-  autonomy.
+  Guidance and reusable workflows for coding agents.
 
 - [**Documentation**](./docs/) \
   Further guidance on how to get the most out of the RFC process.
+
+## Ecosystem
+
+Use these six repositories to answer different questions about the same system.
+
+- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs) \
+  What does the system do today? What changes have been proposed?
+
+- [**📐 Design Docs**](https://github.com/kieranpotts/design) \
+  How is the production system structured, and how do its parts interact?
+
+- [**🗺️ Delivery Plans**](https://github.com/kieranpotts/plans) \
+  Which tasks depend on each other, and what will ship next?
+
+- [**💬 Requests for Comments (RFCs)**](https://github.com/kieranpotts/rfc) (this repository) \
+  Which technical options did the team consider, and why did it choose one?
+
+- [**🔍 Architecture Audits**](https://github.com/kieranpotts/audits) \
+  What structural problems did reviewers find in the code and data?
+
+- [**⚠️ Risk Register**](https://github.com/kieranpotts/risks) \
+  Which security and privacy risks remain, and how are they being managed?
+
+The [**✨ Agent Skills**](https://github.com/kieranpotts/skills) collection
+helps automate workflows across these repositories.
+
+Separate repositories are useful when several teams or codebases share the
+same documentation. For a standalone project, such as a small library, you
+can keep the documentation alongside the code.
 
 -----
 
