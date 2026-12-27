@@ -35,19 +35,17 @@ requires a bit more effort.
 
 ## Related skills
 
-- [**propose-rfc**](../propose-rfc/) \
-  Opens the review period that this skill closes in the RFC's favor.
+- [**propose-rfc**](../propose-rfc/) — Opens the review period that this skill
+  closes in the RFC's favor.
 
-- [**reject-rfc**](../reject-rfc/) \
-  The other outcome of the same review period, for a proposal that is not
-  taken forward.
+- [**reject-rfc**](../reject-rfc/) — The other outcome of the same review
+  period, for a proposal that is not taken forward.
 
-- [**complete-rfc**](../complete-rfc/) \
-  Picks the RFC up once the tooling and infrastructure the decision calls for
-  are in place, and lands it in `latest/main`.
+- [**complete-rfc**](../complete-rfc/) — Picks the RFC up once the tooling and
+  infrastructure the decision calls for are in place, and lands it in
+  `latest/main`.
 
 ## References
 
-- [Contributing guidelines](../../../CONTRIBUTING.md) \
-  The RFC lifecycle, the permitted state transitions, and the workflow this
-  skill implements a step of.
+- [Contributing guidelines](../../../CONTRIBUTING.md) — The RFC lifecycle, the
+  permitted state transitions, and the workflow this skill implements a step of.

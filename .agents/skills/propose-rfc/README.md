@@ -36,19 +36,17 @@ a concrete case, and decides nothing about the RFC's merits.
 
 ## Related skills
 
-- [**draft-rfc**](../draft-rfc/) \
-  Scaffolds the RFC, its pull request, and its discussion thread. This skill
-  is what picks the RFC up once its author has finished writing it.
+- [**draft-rfc**](../draft-rfc/) — Scaffolds the RFC, its pull request, and its
+  discussion thread. This skill is what picks the RFC up once its author has
+  finished writing it.
 
-- [**accept-rfc**](../accept-rfc/) \
-  Takes the RFC forward once stakeholder review has concluded in its favor.
+- [**accept-rfc**](../accept-rfc/) — Takes the RFC forward once stakeholder
+  review has concluded in its favor.
 
-- [**reject-rfc**](../reject-rfc/) \
-  Takes the RFC out of the lifecycle if stakeholder review concludes against
-  it.
+- [**reject-rfc**](../reject-rfc/) — Takes the RFC out of the lifecycle if
+  stakeholder review concludes against it.
 
 ## References
 
-- [Contributing guidelines](../../../CONTRIBUTING.md) \
-  The RFC lifecycle, the permitted state transitions, and the workflow this
-  skill implements a step of.
+- [Contributing guidelines](../../../CONTRIBUTING.md) — The RFC lifecycle, the
+  permitted state transitions, and the workflow this skill implements a step of.

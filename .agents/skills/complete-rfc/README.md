@@ -41,19 +41,16 @@ bit more effort.
 
 ## Related skills
 
-- [**accept-rfc**](../accept-rfc/) \
-  Settles the decision and opens the implementation phase that this skill
-  closes.
+- [**accept-rfc**](../accept-rfc/) — Settles the decision and opens the
+  implementation phase that this skill closes.
 
-- [**supersede-rfc**](../supersede-rfc/) \
-  Retires an implemented RFC once a later implemented RFC replaces its
-  decision.
+- [**supersede-rfc**](../supersede-rfc/) — Retires an implemented RFC once a
+  later implemented RFC replaces its decision.
 
 ## References
 
-- [Contributing guidelines](../../../CONTRIBUTING.md) \
-  The RFC lifecycle, the permitted state transitions, and the workflow this
-  skill implements a step of.
+- [Contributing guidelines](../../../CONTRIBUTING.md) — The RFC lifecycle, the
+  permitted state transitions, and the workflow this skill implements a step of.
 
-- [RFC index](../../../rfc/INDEX.md) \
-  The numbered catalog this skill appends to once the RFC has merged.
+- [RFC index](../../../rfc/INDEX.md) — The numbered catalog this skill appends
+  to once the RFC has merged.

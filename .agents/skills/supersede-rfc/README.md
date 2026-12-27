@@ -34,19 +34,18 @@ editing four fields is mechanical work.
 
 ## Related skills
 
-- [**complete-rfc**](../complete-rfc/) \
-  Puts an RFC into the `IMPLEMENTED` state that this skill retires it from,
-  and assigns the index numbers the supersession is expressed in.
+- [**complete-rfc**](../complete-rfc/) — Puts an RFC into the `IMPLEMENTED`
+  state that this skill retires it from, and assigns the index numbers the
+  supersession is expressed in.
 
-- [**draft-rfc**](../draft-rfc/) \
-  Starts the successor RFC. A successor has to go the whole way through the
-  lifecycle before it can supersede anything.
+- [**draft-rfc**](../draft-rfc/) — Starts the successor RFC. A successor has
+  to go the whole way through the lifecycle before it can supersede anything.
 
 ## References
 
-- [Contributing guidelines](../../../CONTRIBUTING.md) \
-  The RFC lifecycle, the permitted state transitions, and the workflow this
-  skill implements the final step of.
+- [Contributing guidelines](../../../CONTRIBUTING.md) — The RFC lifecycle, the
+  permitted state transitions, and the workflow this skill implements the final
+  step of.
 
-- [RFC index](../../../rfc/INDEX.md) \
-  The numbered catalog whose row this skill flips to `SUPERSEDED`.
+- [RFC index](../../../rfc/INDEX.md) — The numbered catalog whose row this
+  skill flips to `SUPERSEDED`.

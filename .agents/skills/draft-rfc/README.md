@@ -35,16 +35,15 @@ requires a bit more effort.
 
 ## Related skills
 
-- [**propose-rfc**](../propose-rfc/) \
-  Picks up where this skill stops, once the author has written the proposal:
-  it checks the document for completeness and takes the pull request out of
-  draft for stakeholder review.
+- [**propose-rfc**](../propose-rfc/) — Picks up where this skill stops, once the
+  author has written the proposal: it checks the document for completeness and
+  takes the pull request out of draft for stakeholder review.
 
 ## References
 
-- [Contributing guidelines](../../../CONTRIBUTING.md) \
-  The RFC lifecycle, the permitted state transitions, and the workflow this
-  skill implements the first step of.
+- [Contributing guidelines](../../../CONTRIBUTING.md) — The RFC lifecycle, the
+  permitted state transitions, and the workflow this skill implements the first
+  step of.
 
-- [RFC template](../../../rfc/TEMPLATE.md) \
-  The document this skill copies to create a new RFC.
+- [RFC template](../../../rfc/TEMPLATE.md) — The document this skill copies to
+  create a new RFC.

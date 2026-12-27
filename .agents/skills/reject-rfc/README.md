@@ -37,19 +37,16 @@ holding the confirmation gate in front of them requires a bit more effort.
 
 ## Related skills
 
-- [**propose-rfc**](../propose-rfc/) \
-  Opens the review period that this skill closes against the RFC.
+- [**propose-rfc**](../propose-rfc/) — Opens the review period that this skill
+  closes against the RFC.
 
-- [**accept-rfc**](../accept-rfc/) \
-  The other outcome of the same review period, for a proposal that is taken
-  forward.
+- [**accept-rfc**](../accept-rfc/) — The other outcome of the same review
+  period, for a proposal that is taken forward.
 
-- [**draft-rfc**](../draft-rfc/) \
-  The way back in. A rejected decision is revisited by drafting a fresh RFC,
-  never by editing the rejected one.
+- [**draft-rfc**](../draft-rfc/) — The way back in. A rejected decision is
+  revisited by drafting a fresh RFC, never by editing the rejected one.
 
 ## References
 
-- [Contributing guidelines](../../../CONTRIBUTING.md) \
-  The RFC lifecycle, the permitted state transitions, and the workflow this
-  skill implements a step of.
+- [Contributing guidelines](../../../CONTRIBUTING.md) — The RFC lifecycle, the
+  permitted state transitions, and the workflow this skill implements a step of.
