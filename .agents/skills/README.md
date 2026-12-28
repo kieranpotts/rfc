@@ -39,13 +39,13 @@ via AI agents.
 
 ```mermaid
 flowchart LR
-  draft["🤖🧑<br/><b>draft-rfc</b>"]:::anthropic
+  draft["🤖<br/><b>draft-rfc</b>"]:::agentic
   write["🧑<br/>write RFC"]:::anthropic
-  propose["🤖🧑<br/><b>propose-rfc</b>"]:::anthropic
-  accept["🤖🧑<br/><b>accept-rfc</b>"]:::anthropic
-  reject["🤖🧑<br/><b>reject-rfc</b>"]:::anthropic
-  complete["🤖🧑<br/><b>complete-rfc</b>"]:::anthropic
-  supersede["🤖🧑<br/><b>supersede-rfc</b>"]:::anthropic
+  propose["🤖<br/><b>propose-rfc</b>"]:::agentic
+  accept["🤖<br/><b>accept-rfc</b>"]:::agentic
+  reject["🤖🧑<br/><b>reject-rfc</b>"]:::interactive
+  complete["🤖🧑<br/><b>complete-rfc</b>"]:::interactive
+  supersede["🤖<br/><b>supersede-rfc</b>"]:::agentic
 
   draft ==> write
   write ==> propose
@@ -55,14 +55,14 @@ flowchart LR
   propose ==> reject
 
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
-  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
-  classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:1px,stroke-dasharray:2 3
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
-The skills in this project are focused on the mechanics of managing the lifecycle
-of RFCs.
-For help putting forward an idea for discussion — researching the options and
-writing up the RFC — you may instruct agents to use the
+The skills in this project are focused on the mechanics of managing the
+lifecycle of RFCs. For help putting forward an idea for discussion — researching
+the options and writing up the RFC — you may instruct agents to use the
 [**decide**](https://github.com/kieranpotts/skills/tree/latest/dev/skills/decide)
 skill in my global skills collection.
 

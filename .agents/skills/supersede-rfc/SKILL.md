@@ -20,16 +20,15 @@ document stays in `rfc/` permanently as part of the historical record.
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment, if possible. If you're uncertain about the required parameters,
-prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **The superseded RFC — REQUIRED.** The implemented RFC being retired.
-  Infer it from the user's description (eg. "X is superseded by Y"), locating
-  its row in the index and its document under `rfc/<category>/<slug>/`.
+- **Superseded RFC (REQUIRED)** — The implemented RFC being retired. Infer it
+  from the user's description (eg. "X is superseded by Y"), locating its row in
+  the index and its document under `rfc/<category>/<slug>/`.
 
-- **The successor RFC — REQUIRED.** The later implemented RFC that replaces
-  the decision. Infer it from the same description, or prompt for it.
+- **Successor RFC (REQUIRED)** — The later implemented RFC that replaces the
+  decision. Infer it from the same description, or prompt for it.
 
 ## Success criteria
 
@@ -46,16 +45,25 @@ prompt the user for clarification.
   alongside its category label, and MUST NOT carry `#implemented`.
 
 - All three file changes MUST have been committed directly to `latest/main` in
-  one commit, and pushed. No branch or pull request MUST have been opened, and
-  no other field of either document MUST have changed.
+  one commit, and pushed. A pull request MUST NOT have been opened, except in
+  the edge case below, and the other fields of both documents MUST NOT have
+  changed.
 
-## Instructions
+## Step-by-step instructions
 
 1.  Identify both RFCs.
 
     Establish which implemented RFC is being retired and which later
     implemented RFC replaces it. If the user gave a short description (eg. "X
     is superseded by Y"), use it to infer both; otherwise prompt the user.
+
+    Check out `latest/main`, where both documents live, and bring it up to date
+    before you edit anything.
+
+    ```sh
+    git checkout latest/main
+    git pull --rebase
+    ```
 
     Resolve each document from [the RFC index](../../../rfc/INDEX.md), which
     maps a number to a directory. Where only a topic is known, grep `rfc/`
@@ -94,9 +102,9 @@ prompt the user for clarification.
     request to review:
 
     ```sh
-    git checkout latest/main
-    git pull --rebase
-    git commit -am "update: <short lowercase description of superseded rfc>"
+    git add rfc/INDEX.md rfc/<category>/<slug>/ \
+      rfc/<successor-category>/<successor-slug>/
+    git commit -m "update: <short lowercase description of superseded rfc>"
     git push
     ```
 
@@ -137,7 +145,7 @@ prompt the user for clarification.
   number.
 
 - The change MUST be committed directly to `latest/main` and pushed, not routed
-  through a pull request.
+  through a pull request, except in the edge case below.
 
   The fields this skill touches — `Status`, `Last updated`, `Superseded by`,
   `Supersedes`, and the index row — are among the few a merged RFC may still
@@ -159,10 +167,7 @@ prompt the user for clarification.
 
 ## Edge cases
 
-- The direct push to `latest/main` in step 6 is rejected by branch protection.
-
-  Where `latest/main` is protected against direct pushes even though both RFCs
-  are already merged and settled, open a small pull request carrying the same
-  commit instead, merge it immediately, and tell the user this fallback was
-  needed, since it means `latest/main` is protected in a way this skill did not
-  expect going in.
+- If the direct push to `latest/main` in step 6 is rejected by branch
+  protection, then move the commit to a new branch, push that, and open a small
+  pull request for it. Tell the user why, and wait for their go-ahead before
+  merging it.

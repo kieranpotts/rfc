@@ -27,6 +27,12 @@ the user said.
 
 > Accept the RFC for using event sourcing for the audit log
 
+## Outcomes
+
+The RFC's status is `ACCEPTED`, with the decision and its date recorded, and its
+pull request is labeled `#accepted`. The pull request and discussion thread stay
+open. If an approval gate isn't met, the agent says which and changes nothing.
+
 ## Recommended models
 
 A mid-tier model is sufficient for this skill. The state transition is

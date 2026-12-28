@@ -7,15 +7,16 @@ decision. Cross-references the two documents by their index numbers, sets the
 old RFC's status to `SUPERSEDED`, updates its row in the index, and relabels
 its original pull request.
 
-Both RFCs are already merged, so the change is committed directly to `latest/main`
-rather than through a pull request. The superseded document itself is never
-deleted or rewritten.
+Both RFCs are already merged, so the change is committed directly to
+`latest/main` rather than through a pull request. The superseded document itself
+is never deleted or rewritten.
 
 ## Interactivity
 
 Interactive. The agent may prompt for either RFC when the pair cannot be
 inferred from what the user said. Once both are identified, the change is
-applied without further prompting.
+applied without further prompting, unless branch protection blocks the push. The
+agent then opens a small pull request and waits for your go-ahead to merge it.
 
 ## How to invoke
 
@@ -26,6 +27,12 @@ applied without further prompting.
 > This RFC is replaced by the temporal data model RFC
 
 > Event sourcing for audit log is superseded by temporal data model
+
+## Outcomes
+
+The old RFC's status is `SUPERSEDED` in its document, in the index, and on its
+original pull request. The two documents refer to each other by number. The
+change is pushed to `latest/main` in one commit.
 
 ## Recommended models
 

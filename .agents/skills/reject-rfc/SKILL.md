@@ -19,19 +19,18 @@ not needlessly covered again later.
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment, if possible. If you're uncertain about the required parameters,
-prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **Target — REQUIRED.** The RFC to reject. Infer it from the checked-out
+- **Target (REQUIRED)** — The RFC to reject. Infer it from the checked-out
   branch (`latest/rfc/<slug>`). If on `latest/main`, use the user's description,
   or list the open `#proposed` pull requests and ask the user to choose.
 
-- **Explicit confirmation that the decision is to reject — REQUIRED.** Ask
-  the user directly. Rejection is irreversible in this lifecycle: reopening
-  the question means drafting a fresh RFC.
+- **Explicit confirmation that the decision is to reject (REQUIRED)** — Ask the
+  user directly. Rejection is irreversible in this lifecycle: reopening the
+  question means drafting a fresh RFC.
 
-- **Decision date — OPTIONAL.** The date the rejection was decided. Assume
+- **Decision date (OPTIONAL)** — The date the rejection was decided. Assume
   today if the user does not say otherwise.
 
 ## Success criteria
@@ -51,10 +50,10 @@ prompt the user for clarification.
 - A row for the RFC MUST have been added to `rfc/INDEX.md` on `latest/main`,
   with the next sequential number and `REJECTED` status.
 
-- The RFC document MUST NOT have been deleted, and no section of it other
-  than the metadata header and `Status` MUST have changed.
+- The RFC document MUST NOT have been deleted, and MUST NOT have changed outside
+  its metadata header.
 
-## Instructions
+## Step-by-step instructions
 
 1.  Identify the RFC and confirm the decision.
 
@@ -96,11 +95,12 @@ prompt the user for clarification.
 
 5.  Commit and push.
 
-    The push is mandatory: the merge in the next step lands the *remote*
+    The push is mandatory: the merge in the next step lands the _remote_
     branch, so an unpushed commit would leave `Status: REJECTED` behind.
 
     ```sh
-    git commit -am "update: <short lowercase rfc description>"
+    git add rfc/<category>/<slug>/
+    git commit -m "update: <short lowercase rfc description>"
     git push
     ```
 
@@ -141,18 +141,25 @@ prompt the user for clarification.
 
 9.  After merge, assign the RFC number.
 
-    The number is assigned only after merge. On `latest/main`, find the highest
-    number in [the RFC index](../../../rfc/INDEX.md), increment by one, and
-    zero-pad to four digits (eg. `0006` → `0007`). Add a row for this RFC —
+    The number is assigned only after merge. First check out `latest/main` and
+    pull the merge.
+
+    ```sh
+    git checkout latest/main
+    git pull --rebase
+    ```
+
+    Find the highest number in [the RFC index](../../../rfc/INDEX.md),
+    increment by one, and zero-pad to four digits (eg. `0006` → `0007`). Add a
+    row for this RFC —
     its number, title, category, `REJECTED` status, its `Decision date`, and
     a link to its directory (`rfc/<category>/<slug>/`).
 
     Commit this directly to `latest/main`, and push:
 
     ```sh
-    git checkout latest/main
-    git pull --rebase
-    git commit -am "chore: assign next rfc number"
+    git add rfc/INDEX.md
+    git commit -m "chore: assign rfc <number>"
     git push
     ```
 
@@ -202,12 +209,8 @@ prompt the user for clarification.
 
 ## Edge cases
 
-- The direct push to `latest/main` in step 9 is rejected by branch protection.
-
-  That step is a deterministic, mechanical edit — the next sequential
-  number — with nothing for a human reviewer to weigh in on, which is why
-  it pushes directly rather than opening a pull request. Where `latest/main` is
-  protected against direct pushes even so, open a small pull request
-  carrying the same commit instead, merge it immediately, and tell the
-  user this fallback was needed, since it means `latest/main` is protected in a
-  way this skill did not expect going in.
+- If the direct push to `latest/main` in step 9 is rejected by branch
+  protection, then move the commit to a new branch, push that, and open a small
+  pull request for it. Tell the user why, and wait for their go-ahead before
+  merging it. The step normally pushes directly because the next sequential
+  number gives a reviewer nothing to weigh in on.

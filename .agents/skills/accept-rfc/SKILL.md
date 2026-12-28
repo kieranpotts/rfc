@@ -20,15 +20,14 @@ stays open until the tooling and infrastructure it calls for are in place.
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment, if possible. If you're uncertain about the required parameters,
-prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **Target — REQUIRED.** The RFC to accept. Infer it from the checked-out
+- **Target (REQUIRED)** — The RFC to accept. Infer it from the checked-out
   branch (`latest/rfc/<slug>`). If on `latest/main`, use the user's description,
   or list the open `#proposed` pull requests and ask the user to choose.
 
-- **Decision date — OPTIONAL.** The date the approval was given. Assume today
+- **Decision date (OPTIONAL)** — The date the approval was given. Assume today
   if the user does not say otherwise.
 
 ## Success criteria
@@ -45,16 +44,16 @@ prompt the user for clarification.
 - The pull request MUST remain open and unmerged, and the discussion thread
   MUST remain open — both stay open through the implementation phase.
 
-- No RFC number MUST have been assigned, and `rfc/INDEX.md` MUST be
+- An RFC number MUST NOT have been assigned, and `rfc/INDEX.md` MUST be
   unchanged. Numbering happens at merge, not at acceptance.
 
-## Instructions
+## Step-by-step instructions
 
 1.  Identify the RFC and confirm it is `PROPOSED`.
 
     Infer the target from the checked-out branch (`latest/rfc/<slug>`). If on
-    `latest/main`, use the user's description to infer the target if they gave one;
-    otherwise list the open `#proposed` pull requests and ask the user to
+    `latest/main`, use the user's description to infer the target if they gave
+    one; otherwise list the open `#proposed` pull requests and ask the user to
     choose:
 
     ```sh
@@ -106,18 +105,19 @@ prompt the user for clarification.
     decision was taken.
 
     ```sh
-    git commit -am "update: <short lowercase rfc description>"
+    git add rfc/<category>/<slug>/
+    git commit -m "update: <short lowercase rfc description>"
     git push
     ```
 
 6.  Queue the implementation.
 
-    Remind the user that the decision now needs to be carried out — the
-    tooling and infrastructure it calls for must be built and put in place,
-    tracked by issues linked from the document's `Implementation trackers`
-    section. The pull request stays open through this phase, and the document
-    MAY continue to evolve in response to implementation feedback, with
-    feedback continuing on the still-open discussion thread.
+    Remind the user that the decision now needs to be carried out — the tooling
+    and infrastructure it calls for must be built and put in place, tracked by
+    issues linked from the document's `Implementation trackers` section. The
+    pull request stays open through this phase, and the document can continue to
+    evolve in response to implementation feedback, with feedback continuing on
+    the still-open discussion thread.
 
 ## Rules
 

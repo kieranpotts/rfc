@@ -27,6 +27,12 @@ or away-from-keyboard use.
 
 > We will adopt event sourcing for our audit log architecture - draft an RFC.
 
+## Outcomes
+
+You get a `latest/rfc/<slug>` branch holding the new document, with its metadata
+filled in. A draft pull request and a discussion thread are open and linked to
+each other. The prose sections are left for you to write.
+
 ## Recommended models
 
 A mid-tier model with strong prose output is best suited to this skill. The

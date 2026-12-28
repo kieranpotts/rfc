@@ -19,11 +19,10 @@ so stakeholders can review it. Do not accept, reject, or merge the RFC.
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment, if possible. If you're uncertain about the required parameters,
-prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **Target — REQUIRED.** The RFC to propose. Infer it from the checked-out
+- **Target (REQUIRED)** — The RFC to propose. Infer it from the checked-out
   branch (`latest/rfc/<slug>`). If on `latest/main`, list the open draft pull
   requests and ask the user to choose.
 
@@ -39,7 +38,7 @@ prompt the user for clarification.
 - The pull request MUST remain open and unmerged, carrying no `#accepted` or
   `#rejected` label — proposing solicits a decision, it does not take one.
 
-## Instructions
+## Step-by-step instructions
 
 1.  Identify the RFC and its pull request.
 
@@ -88,7 +87,8 @@ prompt the user for clarification.
     so an unpushed commit leaves the pull request still reading `DRAFT`.
 
     ```sh
-    git commit -am "update: <short lowercase rfc description>"
+    git add rfc/<category>/<slug>/
+    git commit -m "update: <short lowercase rfc description>"
     git push
     ```
 
@@ -117,7 +117,7 @@ prompt the user for clarification.
   - `Alternatives`: at least one alternative considered.
   - `Trade-offs and risks`: an honest account of the downsides.
 
-- No section MUST retain leftover template text.
+- Completed sections MUST NOT retain leftover template text.
 
   No generic placeholder prose carried over from
   [the template](../../../rfc/TEMPLATE.md) — no italic placeholder prompts

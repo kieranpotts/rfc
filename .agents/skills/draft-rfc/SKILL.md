@@ -19,17 +19,16 @@ is the author's job.
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment, if possible. If you're uncertain about the required parameters,
-prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **A description of the decision to make — REQUIRED.** A one-line summary of
-  the change being proposed. Prompt the user if the surrounding context does
-  not supply one.
+- **Description of the decision to make (REQUIRED)** — A one-line summary of the
+  change being proposed. Prompt the user if the surrounding context does not
+  supply one.
 
-- **The RFC category — OPTIONAL.** One of architecture, process, technology,
-  or tooling. Infer it from the description where the fit is obvious; ask the
-  user otherwise.
+- **RFC category (OPTIONAL)** — One of architecture, process, technology, or
+  tooling. Infer it from the description where the fit is obvious; ask the user
+  otherwise.
 
 ## Success criteria
 
@@ -44,10 +43,10 @@ prompt the user for clarification.
 - A discussion thread MUST be open, linked from the document's
   `Discussion thread` field and from the pull request body.
 
-- The document's prose sections MUST still hold the template's placeholder
-  text, and no RFC number MUST have been assigned.
+- The document's prose sections MUST still hold the template's placeholder text,
+  and an RFC number MUST NOT have been assigned.
 
-## Instructions
+## Step-by-step instructions
 
 1.  Determine the RFC description and slug.
 
@@ -155,7 +154,8 @@ prompt the user for clarification.
     Then commit and push the document change:
 
     ```sh
-    git commit -am "chore: link discussion thread"
+    git add rfc/<category>/<slug>/
+    git commit -m "chore: link pull request and discussion thread"
     git push
     ```
 

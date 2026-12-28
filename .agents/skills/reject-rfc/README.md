@@ -30,6 +30,14 @@ suitable for unattended use.
 
 > Reject event sourcing for audit log
 
+## Outcomes
+
+The RFC is merged into `latest/main` with the status `REJECTED`, and has a
+number in the index. Its branch is deleted and its discussion thread is closed.
+
+If branch protection blocks the index update, the agent opens a small pull
+request for it and waits for your go-ahead.
+
 ## Recommended models
 
 A mid-tier model is sufficient for this skill. The steps are procedural, but

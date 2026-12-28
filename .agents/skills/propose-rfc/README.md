@@ -29,6 +29,12 @@ target is known, the readiness gate is applied without further prompting.
 
 > This RFC is ready for stakeholder review.
 
+## Outcomes
+
+If the RFC passes the check, its status is `PROPOSED`, and its pull request is
+out of draft and labeled `#proposed`. If it doesn't, the agent lists what's
+missing and changes nothing.
+
 ## Recommended models
 
 A mid-tier model is sufficient for this skill. It applies a readiness gate to

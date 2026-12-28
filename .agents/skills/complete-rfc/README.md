@@ -2,10 +2,10 @@
 
 Handles the `ACCEPTED` → `IMPLEMENTED` transition.
 
-Checks that the tooling and infrastructure the decision calls for are in
-place, sets the RFC's status to `IMPLEMENTED`, swaps the pull request's
-lifecycle label, merges the document into the `main` trunk, closes the
-discussion thread, and assigns the RFC its number in the index.
+Checks that the tooling and infrastructure the decision calls for are in place,
+sets the RFC's status to `IMPLEMENTED`, swaps the pull request's lifecycle
+label, merges the document into the `latest/main` trunk, closes the discussion
+thread, and assigns the RFC its number in the index.
 
 The agent is told not to do the implementation work. That is delivered in the
 code and infrastructure repositories, tracked by the issues linked from the
@@ -32,6 +32,16 @@ is not suitable for unattended use.
 > The infrastructure is built
 
 > Event sourcing for audit log has been implemented.
+
+## Outcomes
+
+The RFC is merged into `latest/main` with the status `IMPLEMENTED`, and has a
+number in the index. Its branch is deleted and its discussion thread is closed.
+If something the decision depends on isn't in place, the agent says so and
+changes nothing.
+
+If branch protection blocks the index update, the agent opens a small pull
+request for it and waits for your go-ahead.
 
 ## Recommended models
 
