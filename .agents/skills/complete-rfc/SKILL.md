@@ -164,8 +164,8 @@ Ask the user if a required input is missing or ambiguous.
     git push
     ```
 
-10. Report what you did, naming the number the RFC was assigned. An
-    implemented RFC stays in effect until a later RFC replaces its decision.
+10.  Report what you did, naming the number the RFC was assigned. An
+     implemented RFC stays in effect until a later RFC replaces its decision.
 
 ## Rules
 

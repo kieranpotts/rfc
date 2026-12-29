@@ -38,8 +38,8 @@ out an option.
 
 Use these six repositories to answer different questions about the same system.
 
-- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs) —
-  What does the system do today? What changes have been proposed?
+- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs)
+  — What does the system do today? What changes have been proposed?
 
 - [**📐 Design Docs**](https://github.com/kieranpotts/design) —
   How is the production system structured, and how do its parts interact?
@@ -47,8 +47,9 @@ Use these six repositories to answer different questions about the same system.
 - [**🗺️ Delivery Plans**](https://github.com/kieranpotts/plans) —
   Which tasks depend on each other, and what will ship next?
 
-- [**💬 Requests for Comments (RFCs)**](https://github.com/kieranpotts/rfc) (this repository) —
-  Which technical options did the team consider, and why did it choose one?
+- [**💬 Requests for Comments (RFCs)**](https://github.com/kieranpotts/rfc)
+  (this repository) — Which technical options did the team consider, and why did
+  it choose one?
 
 - [**🔍 Architecture Audits**](https://github.com/kieranpotts/audits) —
   What structural problems did reviewers find in the code and data?

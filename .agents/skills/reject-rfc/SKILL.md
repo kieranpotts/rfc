@@ -163,7 +163,7 @@ Ask the user if a required input is missing or ambiguous.
     git push
     ```
 
-10. Report what you did, naming the number the RFC was assigned.
+10.  Report what you did, naming the number the RFC was assigned.
 
 ## Rules
 

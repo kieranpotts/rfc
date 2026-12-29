@@ -116,28 +116,28 @@ the decision has been implemented.
     response to feedback. Once the solution is stable and stakeholders
     agree on the outcome, call for final comments.
 
-10. After the comment period, record the consensus in the RFC. Replace
-    `#proposed` with the label that matches the decision.
+10.  After the comment period, record the consensus in the RFC. Replace
+     `#proposed` with the label that matches the decision.
 
-    - **Rejected.** Set `REJECTED` and apply `#rejected`. Squash-merge
-      with `update: <description> - REJECTED`. Continue at step 12.
-    - **Accepted.** Set `ACCEPTED` and apply `#accepted`. Keep the PR open.
-      Link the relevant issues and pull requests under
-      `Implementation trackers`.
+     - **Rejected.** Set `REJECTED` and apply `#rejected`. Squash-merge
+       with `update: <description> - REJECTED`. Continue at step 12.
+     - **Accepted.** Set `ACCEPTED` and apply `#accepted`. Keep the PR open.
+       Link the relevant issues and pull requests under
+       `Implementation trackers`.
 
-11. Once the decision is in effect, including any required tooling and
-    infrastructure, confirm the RFC matches the implementation. Set
-    `IMPLEMENTED`, replace `#accepted` with `#implemented`, and squash-merge
-    with `update: <description> - IMPLEMENTED`.
+11.  Once the decision is in effect, including any required tooling and
+     infrastructure, confirm the RFC matches the implementation. Set
+     `IMPLEMENTED`, replace `#accepted` with `#implemented`, and squash-merge
+     with `update: <description> - IMPLEMENTED`.
 
-12. Close the discussion and delete the branch. Add the RFC to the
-    [index](./rfc/INDEX.md) with the next sequential number and commit
-    the index change directly to `latest/main`.
+12.  Close the discussion and delete the branch. Add the RFC to the
+     [index](./rfc/INDEX.md) with the next sequential number and commit
+     the index change directly to `latest/main`.
 
-13. If a later implemented RFC replaces this decision, link both RFCs by
-    index number using `Supersedes` and `Superseded by`. Mark the original
-    RFC `SUPERSEDED`, update its `Last updated` date and index row, and
-    replace `#implemented` with `#superseded` on its merged PR.
+13.  If a later implemented RFC replaces this decision, link both RFCs by
+     index number using `Supersedes` and `Superseded by`. Mark the original
+     RFC `SUPERSEDED`, update its `Last updated` date and index row, and
+     replace `#implemented` with `#superseded` on its merged PR.
 
 ## Rules
 
@@ -190,10 +190,11 @@ the decision has been implemented.
   changes to it except in response to reviewer feedback.
 
 - The [`rfc/`](./rfc/) directory MUST be treated as an append-only log. Once an
-  RFC is merged into `latest/main`, its document is immutable – only the `Status`
-  field, `Last updated` date, cross-references, and implementation trackers MAY
-  change thereafter. Users and agents MUST NOT edit other details of a merged
-  RFC, especially the problem, the settled solution, and its rationale.
+  RFC is merged into `latest/main`, its document is immutable – only the
+  `Status` field, `Last updated` date, cross-references, and implementation
+  trackers MAY change thereafter. Users and agents MUST NOT edit other details
+  of a merged RFC, especially the problem, the settled solution, and its
+  rationale.
 
 - RFC documents in the `latest/main` branch, including `REJECTED` ones, MUST NOT
   be deleted. To change a past decision, open a new RFC that supersedes it –

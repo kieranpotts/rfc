@@ -17,10 +17,10 @@ Proposals](https://forge.rust-lang.org/compiler/mcp.html), and [Java
 Specification Requests](https://www.jcp.org/en/jsr/overview).
 
 The RFC format is also closely related to the concept of key design decisions
-(KDDs) and [Michael Nygard’s architectural decision records
-(ADRs)](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions.html)
-framework. The [ADRs for HashiCorp's unified web docs
-project](https://github.com/hashicorp/web-unified-docs/tree/main/docs/decisions)
+(KDDs) and
+[Michael Nygard’s architectural decision records (ADRs)](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions.html)
+framework. The
+[ADRs for HashiCorp's unified web docs project](https://github.com/hashicorp/web-unified-docs/tree/main/docs/decisions)
 are a good example.
 
 ## How this project uses RFCs
