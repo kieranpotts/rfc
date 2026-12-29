@@ -59,6 +59,11 @@ PR label (`#proposed`, `#accepted`, etc.), replacing the previous state's label.
 7.  Delete the branch, then add the RFC to `rfc/INDEX.md` with the next number,
     committing direct to `latest/main`.
 
+## Tools
+
+- **`make format`** — Format the Markdown files, in place. To format only some
+  files, run `./run/format <file>...` directly.
+
 ## Rules
 
 - RFCs are for significant technical changes, typically ones affecting several
